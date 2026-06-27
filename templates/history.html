@@ -1,0 +1,62 @@
+{% extends "base.html" %} {% block content %}
+<section class="history-head">
+  <div>
+    <h1>Your Garage</h1>
+    <p class="muted">Session-based history for this browser visit.</p>
+  </div>
+  {% if designs %}
+  <form
+    method="POST"
+    action="{{ url_for('clear_history') }}"
+    class="clear-form"
+  >
+    <button
+      type="submit"
+      class="btn"
+      onclick="return confirm('Clear all car history?');"
+    >
+      Clear All ✕
+    </button>
+  </form>
+  {% endif %}
+</section>
+
+{% if not designs %}
+<div class="empty history-empty">
+  No car concepts yet. Generate one from the Studio.
+</div>
+{% else %}
+<div class="history-grid">
+  {% for entry in designs %}
+  <article class="history-card">
+    <div class="card-meta">
+      <span>#{{ entry.id }}</span>
+      <span>{{ entry.timestamp }}</span>
+    </div>
+    <div
+      class="card-visual"
+      style="
+          --body-color: {{ entry.concept.colorways[0].body if entry.concept.colorways else '#1a1a2e' }};
+          --roof-color: {{ entry.concept.colorways[0].roof if entry.concept.colorways else '#101317' }};
+          --accent-color: {{ entry.concept.colorways[0].accent if entry.concept.colorways else '#e2b714' }};
+          --glass-color: {{ entry.concept.colorways[0].glass if entry.concept.colorways else '#7aa7c7' }};
+          --wheel-color: {{ entry.concept.colorways[0].wheel if entry.concept.colorways else '#d9d9d9' }};
+        "
+    >
+      {% if entry.image_url %}
+      <img src="{{ entry.image_url }}" alt="{{ entry.concept.name }}" />
+      <span class="card-ai-badge">AI</span>
+      {% else %} {% include "car_svg.html" %} {% endif %}
+    </div>
+    <h3>{{ entry.concept.name }}</h3>
+    <p class="muted">{{ entry.concept.tagline }}</p>
+    <p>{{ entry.concept.description }}</p>
+    <div class="tags">
+      {% for tag in entry.concept.style_tags %}
+      <span class="tag">{{ tag }}</span>
+      {% endfor %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% endif %} {% endblock %}

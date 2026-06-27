@@ -1,0 +1,16 @@
+{% extends "base.html" %} {% block content %}
+<section class="hero">
+  <div>
+    <h1>Design futuristic cars with AI</h1>
+    <p>
+      Build a concept, explore three live colorways, render a hero image, and
+      save every design to your session garage.
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" href="{{ url_for('studio') }}">Start Designing</a>
+      <a class="btn" href="{{ url_for('history') }}">View Garage</a>
+    </div>
+  </div>
+  <div class="hero-car card-visual">{% include "car_svg.html" %}</div>
+</section>
+{% endblock %}

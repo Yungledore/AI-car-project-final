@@ -1,0 +1,123 @@
+{% extends "base.html" %} {% block content %}
+<section class="studio-grid">
+  <form id="designForm" class="panel">
+    <h2>Design Brief</h2>
+    <label
+      >Style
+      <select id="style">
+        <option>futuristic</option>
+        <option>luxury</option>
+        <option>off-road</option>
+        <option>track-focused</option>
+        <option>minimalist</option>
+        <option>retro-future</option>
+      </select>
+    </label>
+    <label
+      >Material
+      <select id="material">
+        <option>carbon fiber</option>
+        <option>aluminium</option>
+        <option>forged composite</option>
+        <option>brushed metal</option>
+        <option>recycled polymer</option>
+      </select>
+    </label>
+    <label
+      >Occasion
+      <select id="occasion">
+        <option>city launch</option>
+        <option>track day</option>
+        <option>concept showcase</option>
+        <option>luxury commute</option>
+        <option>desert run</option>
+      </select>
+    </label>
+    <div class="colors">
+      <label
+        >Primary color <input type="color" id="primary_color" value="#1a1a2e"
+      /></label>
+      <label
+        >Accent color <input type="color" id="accent_color" value="#e2b714"
+      /></label>
+    </div>
+    <label
+      >Inspiration
+      <textarea
+        id="inspiration"
+        rows="3"
+        placeholder="Tokyo neon nights, desert solar racer, stealth jet..."
+      ></textarea>
+    </label>
+    <button id="generateBtn" class="btn primary" type="submit">
+      Verify & Generate Car Concept
+    </button>
+    <p id="formError" class="error"></p>
+  </form>
+
+  <section class="panel">
+    <h2>Output</h2>
+    <div id="emptyState" class="empty">
+      No concept yet. Fill the brief and generate one.
+    </div>
+
+    <div id="resultWrap" class="hidden">
+      <div class="result-head">
+        <div>
+          <h3 id="resultName"></h3>
+          <p id="resultTagline" class="muted"></p>
+        </div>
+        <div class="price-box" id="resultPrice"></div>
+      </div>
+
+      <div class="colorway-tabs" id="colorwayTabs"></div>
+
+      <div class="viewer-grid">
+        <div>
+          <div id="sneakerStage" class="card-visual">
+            {% include "car_svg.html" %}
+          </div>
+          <div id="colorwayInfo" class="cw-info"></div>
+        </div>
+        <div>
+          <div id="imageBox" class="image-box hidden">
+            <p id="loaderText" class="muted">Rendering image...</p>
+            <div id="loaderLine" class="loader-line"></div>
+            <img
+              id="resultImage"
+              class="hidden"
+              alt="AI generated car render"
+            />
+            <button
+              id="regenerateImageBtn"
+              class="btn small hidden"
+              type="button"
+            >
+              Regenerate Image ↺
+            </button>
+          </div>
+          <p id="resultDesc"></p>
+          <h4>Materials</h4>
+          <ul id="materialsList"></ul>
+          <h4>Features</h4>
+          <ul id="featuresList"></ul>
+          <h4>Powertrain</h4>
+          <p id="resultPowertrain"></p>
+          <h4>Audience</h4>
+          <p id="resultAudience"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<div id="captchaModal" class="modal hidden">
+  <div class="modal-card">
+    <h3>Verify you're human</h3>
+    <div id="hcaptchaWidget"></div>
+    <button id="captchaCancel" class="btn" type="button">Cancel</button>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/studio.js') }}"></script>
+{% endblock %}
